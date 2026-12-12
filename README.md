@@ -14,7 +14,7 @@ kpackagetool6 -t Plasma/Applet -u ./split-flap-board.plasmoid
 
 ## Appearance
 
-Right-click the widget and open **Configure Split-Flap Board → Appearance**. You can switch between 12-hour and 24-hour time, hide the weekday, date, or seconds, and disable flip animations.
+Right-click the widget and open **Configure Split-Flap Board → Appearance**. You can switch between 12-hour and 24-hour time, hide the weekday, date, or seconds, and disable flip animations. Use **Extra background transparency** to reveal more of your wallpaper and **Line transparency** to fade or hide the borders, divider, and tile seams independently.
 
 Themes include Teal, Amber, Midnight, Wallpaper Accent, AMOLED Black, and Glass. For Wallpaper Accent, select **From current wallpaper** in Plasma's Colors settings. If Modern Clock is installed, Split-Flap Board uses its Anurati font for the weekday heading.
 

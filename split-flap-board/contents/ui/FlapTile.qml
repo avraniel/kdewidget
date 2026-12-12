@@ -5,6 +5,7 @@ Item {
 
     required property string value
     required property int textSize
+    property real lineOpacity: 1
     property real uiScale: 1
     property color tint: "transparent"
     property bool amoled: false
@@ -42,18 +43,27 @@ Item {
         width: tile.width
         height: tile.height
         radius: tile.foldRadius
+        readonly property color upperFold: tile.amoled ? "#0c0c0c"
+            : tile.glass ? "#343f50" : Qt.tint("#2c5b51", tile.tint)
+        readonly property color lowerFold: tile.amoled ? "#000000"
+            : tile.glass ? "#232c3a" : Qt.tint("#204d44", tile.tint)
+        readonly property real foldBlend: (1 - tile.lineOpacity) / 2
+
+        function softenFold(base, opposite) {
+            return Qt.tint(base, Qt.rgba(opposite.r, opposite.g, opposite.b, foldBlend));
+        }
+
         gradient: Gradient {
             GradientStop { position: 0.0; color: tile.amoled ? "#151515"
                 : tile.glass ? "#455164" : Qt.tint("#305c53", tile.tint) }
-            GradientStop { position: 0.49; color: tile.amoled ? "#0c0c0c"
-                : tile.glass ? "#343f50" : Qt.tint("#2c5b51", tile.tint) }
-            GradientStop { position: 0.51; color: tile.amoled ? "#000000"
-                : tile.glass ? "#232c3a" : Qt.tint("#204d44", tile.tint) }
+            GradientStop { position: 0.49; color: softenFold(upperFold, lowerFold) }
+            GradientStop { position: 0.51; color: softenFold(lowerFold, upperFold) }
             GradientStop { position: 1.0; color: tile.amoled ? "#080808"
                 : tile.glass ? "#303b4b" : Qt.tint("#28594e", tile.tint) }
         }
-        border.color: tile.amoled ? "#303030"
-                : tile.glass ? "#778698" : Qt.tint("#487068", tile.tint)
+        readonly property color edgeColor: tile.amoled ? "#303030"
+            : tile.glass ? "#778698" : Qt.tint("#487068", tile.tint)
+        border.color: Qt.rgba(edgeColor.r, edgeColor.g, edgeColor.b, tile.lineOpacity)
 
         Text {
             anchors.centerIn: parent
@@ -120,6 +130,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width
         height: 2 * tile.uiScale
+        opacity: tile.lineOpacity
         color: tile.amoled ? "#2b2b2b"
                 : tile.glass ? "#141a24" : Qt.tint("#142f2b", tile.tint)
     }
@@ -133,6 +144,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: 4 * tile.uiScale
             height: 8 * tile.uiScale
+            opacity: tile.lineOpacity
             radius: 1 * tile.uiScale
             color: tile.amoled ? "#686868"
                 : tile.glass ? "#a9c5e3" : Qt.tint("#51b797", tile.tint)

@@ -8,5 +8,7 @@
         <entry name="showSeconds" type="Bool"><default>true</default></entry>
         <entry name="animateTiles" type="Bool"><default>true</default></entry>
         <entry name="colorTheme" type="Int"><default>0</default></entry>
+        <entry name="backgroundTransparency" type="Int"><default>0</default></entry>
+        <entry name="lineTransparency" type="Int"><default>0</default></entry>
     </group>
 </kcfg>

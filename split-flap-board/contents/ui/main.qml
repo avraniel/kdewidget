@@ -18,6 +18,8 @@ PlasmoidItem {
         showDate: widget.Plasmoid.configuration.showDate
         showSeconds: widget.Plasmoid.configuration.showSeconds
         animateTiles: widget.Plasmoid.configuration.animateTiles
+        backgroundTransparency: widget.Plasmoid.configuration.backgroundTransparency
+        lineTransparency: widget.Plasmoid.configuration.lineTransparency
         colorTheme: widget.Plasmoid.configuration.colorTheme
     }
 }

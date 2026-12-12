@@ -13,6 +13,14 @@ Item {
     property bool showSeconds: true
     property bool animateTiles: true
     property int colorTheme: 0
+    property int backgroundTransparency: 0
+    property int lineTransparency: 0
+
+    readonly property real lineOpacity:
+        1 - Math.min(100, Math.max(0, lineTransparency)) / 100
+
+    readonly property real backgroundOpacity:
+        1 - Math.min(100, Math.max(0, backgroundTransparency)) / 100
 
     readonly property int idealWidth: showDate || showSeconds ? 300 : 206
     readonly property int headingHeight: showWeekday ? 42 : 0
@@ -65,6 +73,7 @@ Item {
     component ClockTile: FlapTile {
         tint: board.tint
         animated: board.animateTiles
+        lineOpacity: board.lineOpacity
         uiScale: board.uiScale
         amoled: board.amoled
         glass: board.glass
@@ -78,12 +87,14 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 11 * board.uiScale
+            opacity: board.backgroundOpacity
             color: board.amoled ? "#000000"
                 : board.glass ? "#88101825" : Qt.tint("#171e1d", board.tint)
         }
 
         ShapeBackdrop {
             visible: !board.amoled && !board.glass
+            opacity: board.backgroundOpacity
             anchors.fill: parent
             tint: board.tint
             cornerRadius: 10 * board.uiScale
@@ -93,6 +104,7 @@ Item {
             anchors.fill: parent
             radius: 11 * board.uiScale
             color: "transparent"
+            opacity: board.lineOpacity
             border.color: board.amoled ? "#303030"
                 : board.glass ? "#9abac9dc" : Qt.tint("#2c514a", board.tint)
         }
@@ -125,7 +137,7 @@ Item {
             height: 1 * board.uiScale
             color: board.amoled ? "#393939"
                 : board.glass ? "#91acbccf" : Qt.tint("#487068", board.tint)
-            opacity: 0.65
+            opacity: 0.65 * board.lineOpacity
         }
 
         Item {

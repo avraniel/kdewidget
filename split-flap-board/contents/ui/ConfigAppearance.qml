@@ -8,6 +8,8 @@ KCM.SimpleKCM {
     property alias cfg_showDate: dateTile.checked
     property alias cfg_showSeconds: secondsTile.checked
     property alias cfg_animateTiles: animation.checked
+    property alias cfg_backgroundTransparency: transparency.value
+    property alias cfg_lineTransparency: lines.value
     property alias cfg_colorTheme: theme.currentIndex
 
     Kirigami.FormLayout {
@@ -22,6 +24,24 @@ KCM.SimpleKCM {
                 i18n("AMOLED Black"),
                 i18n("Glass")
             ]
+        }
+
+        QQC.Slider {
+            id: transparency
+            Kirigami.FormData.label: i18n("Extra background transparency (%1%)", value)
+            from: 0
+            to: 100
+            stepSize: 1
+            snapMode: QQC.Slider.SnapAlways
+        }
+
+        QQC.Slider {
+            id: lines
+            Kirigami.FormData.label: i18n("Line transparency (%1%)", value)
+            from: 0
+            to: 100
+            stepSize: 1
+            snapMode: QQC.Slider.SnapAlways
         }
 
         QQC.CheckBox {
