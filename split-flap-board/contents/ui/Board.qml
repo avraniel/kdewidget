@@ -13,6 +13,7 @@ Item {
     property bool showSeconds: true
     property bool animateTiles: true
     property int colorTheme: 0
+    property int tileFont: 0
     property int backgroundTransparency: 0
     property int lineTransparency: 0
 
@@ -62,6 +63,26 @@ Item {
                                      "plasma/plasmoids/com.github.prayag2.modernclock/contents/fonts/Anurati.otf")
     }
 
+    FontLoader {
+        id: chakraPetch
+        source: "../fonts/ChakraPetch-Bold.ttf"
+    }
+
+    FontLoader {
+        id: orbitron
+        source: "../fonts/Orbitron.ttf"
+    }
+
+    FontLoader {
+        id: barlowCondensed
+        source: "../fonts/BarlowCondensed-Bold.ttf"
+    }
+
+    readonly property string tileFontFamily: {
+        const font = [null, chakraPetch, orbitron, barlowCondensed][tileFont];
+        return font && font.status === FontLoader.Ready ? font.name : Qt.application.font.family;
+    }
+
     Timer {
         interval: 100
         running: board.visible
@@ -73,6 +94,7 @@ Item {
     component ClockTile: FlapTile {
         tint: board.tint
         animated: board.animateTiles
+        fontFamily: board.tileFontFamily
         lineOpacity: board.lineOpacity
         uiScale: board.uiScale
         amoled: board.amoled

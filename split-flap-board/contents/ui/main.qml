@@ -20,6 +20,7 @@ PlasmoidItem {
         animateTiles: widget.Plasmoid.configuration.animateTiles
         backgroundTransparency: widget.Plasmoid.configuration.backgroundTransparency
         lineTransparency: widget.Plasmoid.configuration.lineTransparency
+        tileFont: widget.Plasmoid.configuration.tileFont
         colorTheme: widget.Plasmoid.configuration.colorTheme
     }
 }

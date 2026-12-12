@@ -10,6 +10,7 @@ KCM.SimpleKCM {
     property alias cfg_animateTiles: animation.checked
     property alias cfg_backgroundTransparency: transparency.value
     property alias cfg_lineTransparency: lines.value
+    property alias cfg_tileFont: tileFont.currentIndex
     property alias cfg_colorTheme: theme.currentIndex
 
     Kirigami.FormLayout {
@@ -23,6 +24,17 @@ KCM.SimpleKCM {
                 i18n("Wallpaper Accent"),
                 i18n("AMOLED Black"),
                 i18n("Glass")
+            ]
+        }
+
+        QQC.ComboBox {
+            id: tileFont
+            Kirigami.FormData.label: i18n("Tile font")
+            model: [
+                i18n("System default"),
+                "Chakra Petch Bold",
+                "Orbitron Bold",
+                "Barlow Condensed Bold"
             ]
         }
 

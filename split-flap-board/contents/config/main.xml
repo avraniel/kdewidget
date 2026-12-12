@@ -10,5 +10,6 @@
         <entry name="colorTheme" type="Int"><default>0</default></entry>
         <entry name="backgroundTransparency" type="Int"><default>0</default></entry>
         <entry name="lineTransparency" type="Int"><default>0</default></entry>
+        <entry name="tileFont" type="Int"><default>0</default></entry>
     </group>
 </kcfg>

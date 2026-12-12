@@ -5,6 +5,7 @@ Item {
 
     required property string value
     required property int textSize
+    property string fontFamily: Qt.application.font.family
     property real lineOpacity: 1
     property real uiScale: 1
     property color tint: "transparent"
@@ -71,6 +72,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             text: parent.label
             font.pixelSize: Math.max(1, Math.round(tile.textSize * tile.uiScale))
+            font.family: tile.fontFamily
             font.bold: true
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: Math.max(1, Math.round(8 * tile.uiScale))
@@ -84,6 +86,7 @@ Item {
             text: tile.marker
             font.pixelSize: Math.max(1, Math.round(7 * tile.uiScale))
             renderType: Text.CurveRendering ?? Text.QtRendering
+            font.family: tile.fontFamily
             font.bold: true
             color: tile.amoled ? "#c1c1c1"
                 : tile.glass ? "#c5e0ff" : Qt.tint("#73edbb", tile.tint)
