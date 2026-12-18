@@ -11,5 +11,8 @@
         <entry name="backgroundTransparency" type="Int"><default>0</default></entry>
         <entry name="lineTransparency" type="Int"><default>0</default></entry>
         <entry name="tileFont" type="Int"><default>0</default></entry>
+        <entry name="tileTransparency" type="Int"><default>0</default></entry>
+        <entry name="secondsColor" type="Color"><default>#f4faf8</default></entry>
+        <entry name="weekdayFont" type="Int"><default>0</default></entry>
     </group>
 </kcfg>

@@ -17,10 +17,13 @@ PlasmoidItem {
         showWeekday: widget.Plasmoid.configuration.showWeekday
         showDate: widget.Plasmoid.configuration.showDate
         showSeconds: widget.Plasmoid.configuration.showSeconds
+        secondsColor: widget.Plasmoid.configuration.secondsColor
         animateTiles: widget.Plasmoid.configuration.animateTiles
         backgroundTransparency: widget.Plasmoid.configuration.backgroundTransparency
         lineTransparency: widget.Plasmoid.configuration.lineTransparency
+        weekdayFontChoice: widget.Plasmoid.configuration.weekdayFont
         tileFont: widget.Plasmoid.configuration.tileFont
+        tileTransparency: widget.Plasmoid.configuration.tileTransparency
         colorTheme: widget.Plasmoid.configuration.colorTheme
     }
 }

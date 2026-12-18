@@ -5,7 +5,11 @@ Item {
 
     required property string value
     required property int textSize
+    property color accentColor: "transparent"
+    property color textColor: "#f4faf8"
+    property int fontWeight: Font.Bold
     property string fontFamily: Qt.application.font.family
+    property real faceOpacity: 1
     property real lineOpacity: 1
     property real uiScale: 1
     property color tint: "transparent"
@@ -30,20 +34,34 @@ Item {
             flip.start();
     }
 
-    NumberAnimation {
+    SequentialAnimation {
         id: flip
-        target: tile
-        property: "fold"
-        from: 0
-        to: 1
-        duration: 280
+
+        NumberAnimation {
+            target: tile
+            property: "fold"
+            from: 0
+            to: 0.5
+            duration: 125
+            easing.type: Easing.InQuad
+        }
+
+        NumberAnimation {
+            target: tile
+            property: "fold"
+            from: 0.5
+            to: 1
+            duration: 195
+            easing.type: Easing.OutCubic
+        }
     }
 
-    component Face: Rectangle {
+    component Face: Item {
         required property string label
         width: tile.width
         height: tile.height
-        radius: tile.foldRadius
+        property bool showMarker: true
+        property real shade: 0
         readonly property color upperFold: tile.amoled ? "#0c0c0c"
             : tile.glass ? "#343f50" : Qt.tint("#2c5b51", tile.tint)
         readonly property color lowerFold: tile.amoled ? "#000000"
@@ -54,17 +72,35 @@ Item {
             return Qt.tint(base, Qt.rgba(opposite.r, opposite.g, opposite.b, foldBlend));
         }
 
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: tile.amoled ? "#151515"
-                : tile.glass ? "#455164" : Qt.tint("#305c53", tile.tint) }
-            GradientStop { position: 0.49; color: softenFold(upperFold, lowerFold) }
-            GradientStop { position: 0.51; color: softenFold(lowerFold, upperFold) }
-            GradientStop { position: 1.0; color: tile.amoled ? "#080808"
-                : tile.glass ? "#303b4b" : Qt.tint("#28594e", tile.tint) }
+        Rectangle {
+            anchors.fill: parent
+            radius: tile.foldRadius
+            opacity: tile.faceOpacity
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: tile.amoled ? "#151515"
+                    : tile.glass ? "#455164" : Qt.tint("#305c53", tile.tint) }
+                GradientStop { position: 0.49; color: softenFold(upperFold, lowerFold) }
+                GradientStop { position: 0.51; color: softenFold(lowerFold, upperFold) }
+                GradientStop { position: 1.0; color: tile.amoled ? "#080808"
+                    : tile.glass ? "#303b4b" : Qt.tint("#28594e", tile.tint) }
+            }
         }
-        readonly property color edgeColor: tile.amoled ? "#303030"
-            : tile.glass ? "#778698" : Qt.tint("#487068", tile.tint)
-        border.color: Qt.rgba(edgeColor.r, edgeColor.g, edgeColor.b, tile.lineOpacity)
+
+        Rectangle {
+            anchors.fill: parent
+            radius: tile.foldRadius
+            color: "transparent"
+            readonly property color edgeColor: tile.amoled ? "#303030"
+                : tile.glass ? "#778698" : Qt.tint("#487068", tile.tint)
+            border.color: Qt.rgba(edgeColor.r, edgeColor.g, edgeColor.b, tile.lineOpacity)
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: tile.foldRadius
+            color: "black"
+            opacity: parent.shade * tile.faceOpacity
+        }
 
         Text {
             anchors.centerIn: parent
@@ -73,27 +109,44 @@ Item {
             text: parent.label
             font.pixelSize: Math.max(1, Math.round(tile.textSize * tile.uiScale))
             font.family: tile.fontFamily
-            font.bold: true
+            font.weight: tile.fontWeight
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: Math.max(1, Math.round(8 * tile.uiScale))
-            color: "#f4faf8"
+            color: tile.textColor
             renderType: Text.CurveRendering ?? Text.QtRendering
         }
 
         Text {
             x: 9 * tile.uiScale
             y: 6 * tile.uiScale
+            visible: parent.showMarker
             text: tile.marker
             font.pixelSize: Math.max(1, Math.round(7 * tile.uiScale))
             renderType: Text.CurveRendering ?? Text.QtRendering
             font.family: tile.fontFamily
-            font.bold: true
-            color: tile.amoled ? "#c1c1c1"
+            font.weight: tile.fontWeight
+            color: tile.accentColor.a > 0 ? tile.accentColor
+                : tile.amoled ? "#c1c1c1"
                 : tile.glass ? "#c5e0ff" : Qt.tint("#73edbb", tile.tint)
         }
     }
 
-    Face { label: tile.displayedValue }
+    Face {
+        label: tile.displayedValue
+        visible: !flip.running
+    }
+
+    Item {
+        width: tile.width
+        height: tile.height / 2
+        clip: true
+        visible: flip.running
+
+        Face {
+            label: tile.fold < 0.5 ? "" : tile.displayedValue
+            showMarker: tile.fold >= 0.5
+        }
+    }
 
     Item {
         y: height
@@ -104,7 +157,7 @@ Item {
 
         Face {
             y: -parent.height
-            label: tile.previousValue
+            label: tile.fold < 0.5 ? tile.previousValue : ""
         }
     }
 
@@ -126,6 +179,7 @@ Item {
         Face {
             y: tile.fold < 0.5 ? 0 : -parent.height
             label: tile.fold < 0.5 ? tile.previousValue : tile.displayedValue
+            shade: 0.32 * Math.sin(Math.PI * tile.fold)
         }
     }
 
@@ -149,7 +203,8 @@ Item {
             height: 8 * tile.uiScale
             opacity: tile.lineOpacity
             radius: 1 * tile.uiScale
-            color: tile.amoled ? "#686868"
+            color: tile.accentColor.a > 0 ? tile.accentColor
+                : tile.amoled ? "#686868"
                 : tile.glass ? "#a9c5e3" : Qt.tint("#51b797", tile.tint)
         }
     }
